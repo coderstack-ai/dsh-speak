@@ -1,0 +1,48 @@
+{
+  "name": "dsh-speak",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Play sound on this computer's sound cards from DeepSeek Harness: audio files, live URLs, tones and real-time PCM streams on a chosen output device. / 在 DSH 里播放音频：音频文件、在线流、提示音与实时 PCM 推流，可指定输出声卡。",
+  "type": "module",
+  "main": "lib/index.mjs",
+  "exports": {
+    ".": "./lib/index.mjs",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "audio",
+    "sound",
+    "speaker",
+    "playback",
+    "tool"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Audio output">
+  <path d="M9.2 14.6h2.9l4.5-3.9c.5-.4 1.2-.1 1.2.5v13.6c0 .6-.7.9-1.2.5l-4.5-3.9H9.2a1 1 0 0 1-1-1v-4.8a1 1 0 0 1 1-1z" fill="#2f7d78"/>
+  <path d="M20.6 13.9a6.2 6.2 0 0 1 0 8.2" fill="none" stroke="#3ba8a0" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M23.8 10.9a10.3 10.3 0 0 1 0 14.2" fill="none" stroke="#63c3b6" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

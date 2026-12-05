@@ -1,0 +1,29 @@
+# dsh-speak bundle: registers the host plugin row.
+#
+# The row's config is the whole plugin surface. Every field is optional:
+#   apiPath        loopback HTTP prefix the page talks to (default /dsh-speak-api)
+#   legacyApiPaths prefixes still served as aliases while pages reload, newest
+#                   first (default ["/dsh-speek-api"]; false turns the alias off)
+#   maxFileBytes   largest audio file the tools will play (default 536870912 = 512 MiB)
+#   defaultVolume  starting volume 0..1, before a person changes it (default 0.8)
+#   pollWaitMs     how long one page poll is held open while idle (default 20000)
+#   resultTimeoutMs  how long a tool waits for the page to answer (default 15000)
+#
+#   wsPath          WebSocket route on the DSH web server, always on
+#                   (default: <apiPath>/ws)
+#   wsChunkMs       PCM slice handed to the page per command, in ms (default 50)
+#   wsHighWaterMs   pause a producer while its play-out buffer exceeds this (default 3000)
+#   wsLowWaterMs    resume that producer once the buffer falls below this (default 1200)
+#   wsMaxClients    concurrent WebSocket producers (default 4)
+#   wsMaxFrameBytes largest accepted WebSocket frame (default 1048576)
+#   wsHost          bind address of the standalone listener (default 127.0.0.1)
+#   wsPort          standalone listener port, startable from the settings page
+#                   (default 8765; the page remembers what a person chose)
+#   wsAutoStart     start the standalone listener with the plugin (default true)
+- insert:
+    - id: speak
+      name: 'dsh-speak'
+      config:
+        defaultVolume: 0.8
+        wsChunkMs: 50
+        wsPort: 8765

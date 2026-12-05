@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "音频输出",
+    "description": "让 agent 在这台电脑上出声：播放磁盘上的音频文件、在线流地址、合成提示音，或实时推送 PCM 音频块，并指定输出声卡。agent 可用 audio_devices、audio_select_device、audio_test、audio_play、audio_stream、audio_stop、audio_status、audio_ws 八个工具。插件自带一个 WebSocket 服务（默认 ws://127.0.0.1:8765/）：任何本机程序连上后把 s16le PCM 用二进制帧推过来就会立刻播放；端口、启动、停止都在 设置 → 音频输出 的「WebSocket 服务」里，也由 audio_ws 控制。每次调用都会转发给已打开网页端的 DSH 界面，由页面完成真正的播放。播放需要网页端保持打开，也需要一块可用声卡；页面从未被点过时浏览器可能拒绝出声，点一下页面即可。"
+  }
+}

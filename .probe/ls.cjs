@@ -1,0 +1,6 @@
+const fs = require('node:fs')
+const path = require('node:path')
+const base = path.dirname(process.env.DSH_INSTALL_DIR)
+const out = fs.readdirSync(base).sort()
+console.log(base)
+console.log(out.join('\n'))

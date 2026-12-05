@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Audio output",
+    "description": "Plays sound on this computer from the agent: an audio file on disk, a live stream URL, a synthesized tone, or real-time PCM chunks, on a chosen output sound card. The agent gets audio_devices, audio_select_device, audio_test, audio_play, audio_stream, audio_stop, audio_status and audio_ws. The plugin also runs a WebSocket service (default ws://127.0.0.1:8765/) that plays s16le PCM binary frames pushed by any local program; its port, start and stop live in Settings → 音频输出 (Audio output) under WebSocket 服务, and are equally available to audio_ws. Every call is relayed to the open web UI page, which owns the actual playback. Playback needs an open DSH web UI page and a sound card; a page that has not been clicked on yet may refuse to start audio until the first click."
+  }
+}
