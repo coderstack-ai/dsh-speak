@@ -20,6 +20,9 @@
 #   wsPort          standalone listener port, startable from the settings page
 #                   (default 8765; the page remembers what a person chose)
 #   wsAutoStart     start the standalone listener with the plugin (default true)
+#
+#   tts             mount the「服务」tab's host half: the Breeze TTS tools
+#                   (breeze_*) and <apiPath>/tts routes (default true)
 - insert:
     - id: speak
       name: 'dsh-speak'

@@ -1,8 +1,8 @@
 {
   "name": "dsh-speak",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Play sound on this computer's sound cards from DeepSeek Harness: audio files, live URLs, tones and real-time PCM streams on a chosen output device. / 在 DSH 里播放音频：音频文件、在线流、提示音与实时 PCM 推流，可指定输出声卡。",
+  "description": "Play sound on this computer's sound cards from DeepSeek Harness, and turn text into speech: audio files, live URLs, tones, real-time PCM streams, plus a TTS service (Breeze TTS 2) with voice design, cloning and a voice library. / 在 DSH 里出声：音频文件、在线流、提示音、实时 PCM 推流，并内置文本转语音服务（Breeze TTS 2，含语音设计、克隆与音色库）。",
   "type": "module",
   "main": "lib/index.mjs",
   "exports": {
@@ -30,6 +30,10 @@
     "sound",
     "speaker",
     "playback",
+    "tts",
+    "text-to-speech",
+    "breeze",
+    "voice-clone",
     "tool"
   ],
   "license": "MIT",

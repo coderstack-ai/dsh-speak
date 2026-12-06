@@ -58,13 +58,18 @@ const toolNames = registered.map((definition) => definition.name).sort()
 assert.deepEqual(toolNames, [
   'audio_devices', 'audio_play', 'audio_select_device', 'audio_status',
   'audio_stop', 'audio_stream', 'audio_test', 'audio_ws',
-], 'tool names unchanged by the rename')
+  'breeze_config', 'breeze_convert', 'breeze_speak', 'breeze_status',
+  'breeze_voice_delete', 'breeze_voice_save', 'breeze_voices',
+], 'the audio tools plus the breeze tools migrated from dsh-breeze')
 assert.equal(routes.length, 2, 'one prefix route plus the dsh-speek alias')
 assert.equal(routes[0].path, '/dsh-speak-api', 'loopback prefix')
 assert.equal(routes[1].path, '/dsh-speek-api', 'alias to the pre-rename prefix')
-assert.equal(upgrades.length, 2, 'one upgrade route plus the alias')
-assert.equal(upgrades[0].path, '/dsh-speak-api/ws', 'ws route')
-assert.equal(upgrades[1].path, '/dsh-speek-api/ws', 'alias ws route')
+assert.equal(upgrades.length, 3, 'the ws route, the tts intake and the alias')
+assert.deepEqual(upgrades.map((upgrade) => upgrade.path).sort(), [
+  '/dsh-speak-api/tts/ws',
+  '/dsh-speak-api/ws',
+  '/dsh-speek-api/ws',
+], 'both upgrade routes plus the tts intake')
 assert.ok(logs.some(([, line]) => line.startsWith('dsh-speak ready:')), 'ready log uses the new name')
 
 // --- state ----------------------------------------------------------------
@@ -86,8 +91,11 @@ const ctx2 = {
 apply(ctx2, { wsAutoStart: false, apiPath: '/custom-prefix/' })
 assert.equal(custom.routes[0].path, '/custom-prefix')
 assert.equal(custom.routes[1].path, '/dsh-speek-api', 'the alias survives a custom prefix')
-assert.equal(custom.upgrades[0].path, '/custom-prefix/ws')
-assert.equal(custom.upgrades[1].path, '/dsh-speek-api/ws')
+assert.deepEqual(custom.upgrades.map((upgrade) => upgrade.path).sort(), [
+  '/custom-prefix/tts/ws',
+  '/custom-prefix/ws',
+  '/dsh-speek-api/ws',
+], 'the tts intake follows a custom prefix')
 
 // --- the alias can be switched off ---------------------------------------
 const plain = { routes: [], upgrades: [] }
@@ -100,7 +108,10 @@ apply({
   } : undefined),
 }, { wsAutoStart: false, legacyApiPaths: false })
 assert.equal(plain.routes.length, 1, 'legacyApiPaths: false leaves one prefix route')
-assert.equal(plain.upgrades.length, 1, 'legacyApiPaths: false leaves one upgrade route')
+assert.deepEqual(plain.upgrades.map((upgrade) => upgrade.path).sort(), [
+  '/dsh-speak-api/tts/ws',
+  '/dsh-speak-api/ws',
+], 'legacyApiPaths: false keeps the ws route and the tts intake')
 
 // --- no leftovers ---------------------------------------------------------
 const stale = []
